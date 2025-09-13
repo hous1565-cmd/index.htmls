@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GIGA SHOP - discord.gg/7bF5vMJWJy</title>
+  <style>
+    :root{
+      --red-1: #ff1d1d;
+      --red-2: #ff1212;
+      --shadow-red: rgba(255,18,18,0.18);
+    }
+    
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      font-family: 'Courier New',Courier,monospace;
+      /* Fixed background with fallback gradient */
+      background: 
+        linear-gradient(45deg, #000000 0%, #1a0000 25%, #330000 50%, #1a0000 75%, #000000 100%),
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%);
+      background-size: 400% 400%, 100% 100%, 100% 100%;
+      color:var(--red-1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      animation: backgroundMove 20s ease-in-out infinite;
+      /* Add overlay pattern for texture */
+      position: relative;
+    }
+    
+    html::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 1px 1px, rgba(255,0,0,0.1) 1px, transparent 0);
+      background-size: 20px 20px;
+      z-index: -1;
+      animation: patternMove 30s linear infinite;
+    }
+    
+    @keyframes patternMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(20px, 20px); }
+    }
+    
+    /* Animated background movement */
+    @keyframes backgroundMove {
+      0%, 100% { background-position: 0% 50%, center, center; }
+      25% { background-position: 50% 0%, center, center; }
+      50% { background-position: 100% 50%, center, center; }
+      75% { background-position: 50% 100%, center, center; }
+    }
+    
+    .image-container img{
+      width:750px;
+      max-width:90%;
+      height:auto;
+      border:2px solid #ff0000;
+      border-radius:15px;
+      box-shadow:0 0 15px rgba(0,0,255,0.7);
+      animation: imageFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes imageFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    /* big headline: responsive and animated */
+    .tex{
+      margin-top:40px;
+      /* responsive font-size: min 48px, scales with viewport, max 220px */
+      font-size: clamp(48px, 10vw, 220px);
+      font-weight:900;
+      letter-spacing: 10px;
+      line-height: 0.9;
+      color: var(--red-1);
+      text-transform: uppercase;
+      /* strong glow / depth */
+      text-shadow:
+        0 0 6px var(--red-2),
+        0 0 14px var(--red-2),
+        0 0 30px rgba(255,20,20,0.85),
+        0 10px 40px rgba(0,0,0,0.65);
+      /* thin stroke to make letters pop on any background */
+      -webkit-text-stroke: 2px rgba(0,0,0,0.45);
+      /* subtle pulsing animation */
+      animation: pulse 1500ms ease-in-out infinite;
+      transform-origin:center;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes pulse {
+      0%   { transform: scale(1); filter:brightness(1); }
+      50%  { transform: scale(1.03); filter:brightness(1.08); }
+      100% { transform: scale(1); filter:brightness(1); }
+    }
+    
+    /* GIGA SHOP text - much bigger */
+    .small-info{
+      margin-top:30px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing:8px;
+      color: #ff4b4b;
+      text-shadow: 
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 30px rgba(255,0,0,0.8);
+      text-transform: uppercase;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px rgba(255,0,0,0.8); }
+      to { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px rgba(255,0,0,1); }
+    }
+    
+    /* Discord link - much bigger and more prominent */
+    .link{
+      display: inline-block;
+      margin-top:20px;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: bold;
+      color:#ffffff;
+      text-decoration:none;
+      background: linear-gradient(135deg, rgba(255,0,0,0.3), rgba(255,0,0,0.5));
+      padding:20px 40px;
+      border-radius:15px;
+      box-shadow: 
+        0 0 20px rgba(255,0,0,0.5),
+        0 10px 30px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,0,0,0.6);
+      transition: all 0.3s ease;
+      animation: linkPulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes linkPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .link:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, rgba(255,0,0,0.5), rgba(255,0,0,0.7));
+      box-shadow: 
+        0 0 30px rgba(255,0,0,0.8),
+        0 15px 40px rgba(0,0,0,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    
+    /* Floating particles effect */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 0, 0, 0.6);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+    
+    @keyframes float {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Enhanced glitch effects */
+    .glitch-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 0, 0, 0.03) 2px,
+        rgba(255, 0, 0, 0.03) 4px
+      );
+      animation: glitchLines 3s linear infinite;
+    }
+    
+    @keyframes glitchLines {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(10px); }
+    }
+    
+    /* keep the ip-info area hidden unless you want to show it */
+    pre#ip-info{
+      display:none;
+    }
+    
+    /* small screens - tweak spacing */
+    @media (max-width:420px){
+      .image-container img{ width:320px; }
+      .tex{ letter-spacing:6px; }
+      .small-info { font-size: 1.8rem; letter-spacing: 4px; }
+      .link { 
+        font-size: 1.2rem; 
+        padding: 15px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Enhanced background effects -->
+  <div class="glitch-overlay"></div>
+  
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+  
+  <div class="image-container">
+    <img src="https://media.tenor.com/I52W87bM7K8AAAAi/anime-aaaa.gif" alt="Discord Image">
+  </div>
+  
+  <audio autoplay loop>
+    <source src="aa.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  
+  <!-- BIG text -->
+  <div class="tex">HACKED BY GIGA</div>
+  
+  <!-- GIGA SHOP - Now much bigger -->
+  <div class="small-info">GIGA SHOP</div>
+  
+  <!-- Discord link - Now much bigger and more prominent -->
+  <a class="link" href="https://discord.gg/7bF5vMJWJy" target="_blank" rel="noreferrer">discord.gg/7bF5vMJWJy</a>
+  
+  <!-- hidden IP info block (the script below fills it) -->
+  <pre id="ip-info"></pre>
+  
+  <script>
+    // Create floating particles for added effect
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+    
+    // If you want to show the IP/geo info on the page, un-hide #ip-info in CSS above.
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        delete data.readme;
+        const infoDiv = document.getElementById('ip-info');
+        infoDiv.textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(()=>{/* ignore errors quietly */});
+  </script>
+</body>
+</html>
